@@ -2,7 +2,7 @@
 
 Journal de développement de **Twitch Mod Manager**, l'application Windows qui réunit dans une seule fenêtre toutes les chaînes Twitch que l'on modère.
 
-> **En chiffres** : 2 jours de développement (22 et 23 novembre 2026), 54 commits, 46 versions publiées (24 normales et 22 bêtas), chaque installeur signé `cheche03fr`.
+> **En chiffres** : 4 jours de développement (22, 23 et 26 novembre, 24 décembre 2026), 55 commits, 47 versions publiées (25 normales et 22 bêtas), chaque installeur signé `cheche03fr`.
 
 ---
 
@@ -20,8 +20,9 @@ Journal de développement de **Twitch Mod Manager**, l'application Windows qui r
 11. [Les chuchotements](#11-les-chuchotements--v1024-beta1--beta2)
 12. [Deuxième contrôle de sécurité](#12-deuxième-contrôle-de-sécurité--v1024-beta3)
 13. [Les points de chaîne et le chat](#13-les-points-de-chaîne-et-le-chat--v1024-beta4--beta5)
-14. [Leçons techniques](#14-leçons-techniques)
-15. [Et après ?](#15-et-après-)
+14. [v1.0.24 : la série passe en version normale](#14-v1024--la-série-passe-en-version-normale)
+15. [Leçons techniques](#15-leçons-techniques)
+16. [Et après ?](#16-et-après-)
 
 ---
 
@@ -188,7 +189,19 @@ Un nouveau panneau **🎁 Points de chaîne** dans la grille, sur sa propre cha�
   - le panneau Chat affiche désormais la page **popout** de twitch.tv dans une `webview`, avec la session de la Vue Twitch officielle. Tout y fonctionne comme sur le site.
   - les pages Twitch de l'app annoncent un Chrome ordinaire, à sa vraie version, et non plus une identité figée en Chrome 130.
 
-## 14. Leçons techniques
+## 14. v1.0.24 : la série passe en version normale
+*24 décembre 2026*
+
+Les cinq bêtas 1.0.24 sont réunies dans une **version normale**, proposée à tout le monde, que la case bêta soit cochée ou non. Pour ceux qui viennent de la v1.0.23, voici ce qui arrive d'un coup :
+
+- **💬 Chuchotements** : conversations, lecture, envoi et réception en direct. Un clic sur un pseudo de Communauté choisit le destinataire. *À faire une fois : se déconnecter puis se reconnecter pour accorder le droit `user:manage:whispers`.*
+- **🎁 Points de chaîne** : file des demandes de récompenses, avec ✓ Valider ou ↩ Refuser (les points sont rendus), et historique en direct.
+- **Le chat** devient la page popout de twitch.tv : la liste « Utilisateurs dans le chat » fonctionne enfin.
+- **Sécurité** : compilation GitHub durcie et serveur interne limité à ses dossiers (voir le chapitre 12).
+
+Restent à confirmer en usage réel : l'envoi et la réception en direct des chuchotements, le refus d'une demande de points, et le chat en thème clair.
+
+## 15. Leçons techniques
 
 - **Le site de Twitch peut plus que son API officielle.** Pour un éditeur ou un modérateur, la seule voie est l'API GraphQL interne. Les requêtes sont des « requêtes persistées » identifiées par une empreinte, qui peut changer sans prévenir. Chaque empreinte est notée dans le code (`shortcut:`) avec la marche à suivre pour la relever.
 - **Capturer plutôt que deviner.** Toutes les requêtes internes ont été relevées en observant le trafic de la Vue Twitch officielle pendant une vraie action faite par l'utilisateur, en lisant seulement le contenu et jamais le jeton.
@@ -197,7 +210,7 @@ Un nouveau panneau **🎁 Points de chaîne** dans la grille, sur sa propre cha�
 - **Un compte à rebours figé est un bug** : un temps restant calculé une seule fois laissait croire qu'une prédiction était encore ouverte alors que Twitch l'avait déjà verrouillée.
 - **Tester sans rien casser en vrai** : aucune action visible n'a été lancée sur les chaînes pendant les tests automatiques (pas de ban, de prédiction ni de pub). Les vraies actions ont été faites par l'utilisateur, et les états d'interface simulés localement.
 
-## 15. Et après ?
+## 16. Et après ?
 
 - Garder un œil sur les **empreintes des requêtes internes** de Twitch : si une fonction « chez les autres » cesse de marcher, il faudra relever la nouvelle empreinte.
 - Les **6 failles moyennes** restantes de `npm audit` concernent uniquement les outils de compilation (electron-builder), pas l'application installée.
